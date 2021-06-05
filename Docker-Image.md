@@ -6,13 +6,13 @@ $> git clone https://github.com/microsoft/OSSGadget.git
 $> cd OSSGadget
 
 # Build OSSGadget and create a docker image
-$> docker build -t ossgadget:latest .
+$> docker build -t ossgadget .
 
 # Run container
-$> docker run -it ossgadget:latest /bin/bash
+$> docker run -it —rm ossgadget /bin/bash
 
 # Inside container - run oss-download binary
-root@container:/app/src# ./oss-download/bin/Debug/net5.0/oss-download 
+root@container:/app/src# oss-download <args>
 ```
 
 For certain tools, like OSS Health, you'll also need to set the `GITHUB_ACCESS_TOKEN` environment variable when you create the container.
