@@ -7,7 +7,7 @@ Find the characterstics for the given package:
   oss-detect-backdoor --download-directory . --format text [options] package-url...
 
   -d, --download-directory    (Default: .) the directory to download the package to.
-  -f, --format                (Default: text) selct the output format(text|sarifv1|sarifv2)
+  -f, --format                (Default: text) select the output format (text|sarifv1|sarifv2)
   -o, --output-file           (Default: ) send the command output to a file instead of stdout
   -c, --use-cache             (Default: false) do not download the package if it is already present in the destination
                               directory.
