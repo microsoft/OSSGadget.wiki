@@ -2,6 +2,7 @@ OSS Defog examines a package's contents for obfuscated text -- specifically, tex
 packages do not contain such content, and even the ones that do are usually safe. However, obfuscation has been used to hide malicious
 code in open source projects.
 
+## Usage
 Usage information from `--help`:
 
 ```
@@ -41,3 +42,27 @@ optional arguments:
   --help                        show this help message and exit
   --version                     show version number
 ```
+
+## Example Output
+```
+root@d6adcf35f75b:/usr/src/app# SECRET=$(echo "Hello, my name is Michael." | base64)
+root@d6adcf35f75b:/usr/src/app# echo $SECRET
+SGVsbG8sIG15IG5hbWUgaXMgTWljaGFlbC4K
+root@d6adcf35f75b:/usr/src/app# mkdir tests
+root@d6adcf35f75b:/usr/src/app# echo "SECRET=$SECRET" > tests/foo
+root@d6adcf35f75b:/usr/src/app# cat tests/foo
+SECRET=SGVsbG8sIG15IG5hbWUgaXMgTWljaGFlbC4K
+root@d6adcf35f75b:/usr/src/app# oss-defog tests
+
+   ____   _____ _____    _____           _            _
+  / __ \ / ____/ ____|  / ____|         | |          | |
+ | |  | | (___| (___   | |  __  __ _  __| | __ _  ___| |_
+ | |  | |\___ \\___ \  | | |_ |/ _` |/ _` |/ _` |/ _ \ __|
+ | |__| |____) |___) | | |__| | (_| | (_| | (_| |  __/ |_
+  \____/|_____/_____/   \_____|\__,_|\__,_|\__, |\___|\__|
+                                            __/ |
+                                           |___/
+OSS Gadget - oss-defog 0.1.317+55078cf84c - github.com/Microsoft/OSSGadget
+INFO  - [String] tests/foo: SGVsbG8sIG15IG5hbWUgaXMgTWljaGFlbC4K -> Hello, my name is Michael.
+```
+The output shows that the string `Hello, my name is Michael.` was found in the tests directory.
